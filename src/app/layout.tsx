@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     default: "mizzuna.id",
     template: "%s | mizzuna.id",
   },
-  description: "Portal & Profil Resmi mizzuna.id",
+  description: "Mizzuna Gaming",
   icons: {
     icon: "/images/logo-icon.png",
     shortcut: "/images/logo-icon.png",

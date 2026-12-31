@@ -53,7 +53,7 @@ const SEARCH_ITEMS: SearchableMenuItem[] = [
   },
   {
     id: "/link",
-    name: "Profil /link",
+    name: "Pengaturan Link",
     desc: "Lihat halaman profil linktree publik",
     href: "/link",
     group: "Overview",

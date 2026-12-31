@@ -40,7 +40,7 @@ const PORTAL_SECTIONS: NavSection[] = [
       { name: "Welcome Page", href: "/", icon: Home },
       { name: "Dashboard", href: "/portal/dashboard", icon: LayoutDashboard },
       { name: "Roblox Games", href: "/portal/roblox-games", icon: Gamepad2 },
-      { name: "Profil /link", href: "/link", icon: LinkIcon },
+      { name: "Pengaturan Link", href: "/link", icon: LinkIcon },
     ],
   },
   {

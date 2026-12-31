@@ -308,7 +308,7 @@ export function RobloxGamesManager({ initialGames }: RobloxGamesManagerProps) {
             </button>
           </div>
 
-          <div className="p-5 sm:p-6 grid gap-6 lg:grid-cols-12">
+          <div className="p-5 sm:p-6 grid gap-6 lg:grid-cols-12 items-center">
             {/* Form Fields */}
             <div className="lg:col-span-8 space-y-5">
               <div className="flex flex-col sm:flex-row gap-3">
@@ -391,36 +391,38 @@ export function RobloxGamesManager({ initialGames }: RobloxGamesManagerProps) {
             </div>
 
             {/* Live Card Preview */}
-            <div className="lg:col-span-4 flex flex-col gap-2">
-              <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
-                Preview Kartu
-              </span>
-              <div className="relative aspect-[3/4] w-full max-w-[260px] rounded-3xl overflow-hidden border border-border bg-slate-900 shadow-lg">
-                {form.imageUrl ? (
-                  <img
-                    src={form.imageUrl}
-                    alt={form.title || "Preview"}
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <div className="h-full w-full flex items-center justify-center text-slate-500 text-xs">
-                    Belum ada gambar
+            <div className="lg:col-span-4 flex flex-col items-center lg:items-end gap-2">
+              <div className="w-full max-w-[215px] space-y-2">
+                <span className="block text-xs font-bold text-muted-foreground uppercase tracking-wider">
+                  Preview Kartu
+                </span>
+                <div className="relative aspect-[3/3.6] w-full rounded-3xl overflow-hidden border border-border bg-slate-900 shadow-lg">
+                  {form.imageUrl ? (
+                    <img
+                      src={form.imageUrl}
+                      alt={form.title || "Preview"}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <div className="h-full w-full flex items-center justify-center text-slate-500 text-xs">
+                      Belum ada gambar
+                    </div>
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent" />
+                  <div className="absolute top-3 right-3 h-8 w-8 rounded-full bg-slate-950/70 backdrop-blur-md border border-white/15 flex items-center justify-center text-[#5865F2]">
+                    <SocialPlatformIcon platform="discord" className="h-4 w-4" />
                   </div>
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent" />
-                <div className="absolute top-3 right-3 h-9 w-9 rounded-full bg-slate-950/70 backdrop-blur-md border border-white/15 flex items-center justify-center text-[#5865F2]">
-                  <SocialPlatformIcon platform="discord" className="h-4 w-4" />
-                </div>
-                <div className="absolute inset-x-0 bottom-0 p-4 space-y-2 text-center">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
-                    {form.developerName || "Developer"}
-                  </p>
-                  <p className="text-lg font-black uppercase leading-tight text-white truncate">
-                    {form.title || "Nama Game"}
-                  </p>
-                  <span className="inline-flex w-full items-center justify-center rounded-full bg-primary py-2 text-xs font-extrabold uppercase tracking-wider text-primary-foreground">
-                    Play Now
-                  </span>
+                  <div className="absolute inset-x-0 bottom-0 p-3.5 space-y-1.5 text-center">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-300 truncate">
+                      {form.developerName || "Developer"}
+                    </p>
+                    <p className="text-base font-black uppercase leading-tight text-white truncate">
+                      {form.title || "Nama Game"}
+                    </p>
+                    <span className="inline-flex w-full items-center justify-center rounded-full bg-primary py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-primary-foreground">
+                      Play Now
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
