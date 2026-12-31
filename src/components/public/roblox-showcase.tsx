@@ -16,6 +16,50 @@ export function RobloxShowcase({ games }: RobloxShowcaseProps) {
   const dragStartX = useRef<number | null>(null);
   const wheelLockRef = useRef(false);
 
+  const getPlaceId = (game: RobloxGameItem): string | null => {
+    if (game.placeId && /^\d+$/.test(game.placeId)) return game.placeId;
+    const match = game.gameUrl.match(/\/games\/(\d{5,20})(?:\/|$)/i);
+    return match ? match[1] : null;
+  };
+
+  const handlePlayNow = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    game: RobloxGameItem,
+    isActive: boolean,
+    index: number,
+  ) => {
+    if (!isActive) {
+      e.preventDefault();
+      setActiveIndex(index);
+      return;
+    }
+
+    e.stopPropagation();
+    const placeId = getPlaceId(game);
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    if (isMobile && placeId) {
+      e.preventDefault();
+      const deepLink = `roblox://experiences/start?placeId=${placeId}`;
+      let didHide = false;
+      const onVisibilityChange = () => {
+        if (document.hidden) didHide = true;
+      };
+      document.addEventListener("visibilitychange", onVisibilityChange, {
+        once: true,
+      });
+
+      window.location.href = deepLink;
+
+      window.setTimeout(() => {
+        document.removeEventListener("visibilitychange", onVisibilityChange);
+        if (!didHide && !document.hidden) {
+          window.location.href = game.gameUrl;
+        }
+      }, 1400);
+    }
+  };
+
   const wrapIndex = (idx: number) => {
     if (total === 0) return 0;
     return ((idx % total) + total) % total;
@@ -262,14 +306,7 @@ export function RobloxShowcase({ games }: RobloxShowcaseProps) {
                       href={game.gameUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      onClick={(e) => {
-                        if (!isActive) {
-                          e.preventDefault();
-                          setActiveIndex(index);
-                        } else {
-                          e.stopPropagation();
-                        }
-                      }}
+                      onClick={(e) => handlePlayNow(e, game, isActive, index)}
                       className={`mt-2 w-full inline-flex items-center justify-center gap-2 rounded-full py-2.5 px-5 text-xs sm:text-sm font-black uppercase tracking-wider transition-all ${isActive
                         ? "bg-primary hover:bg-primary/90 text-primary-foreground shadow-[0_6px_22px_-4px_color-mix(in_srgb,var(--primary)_65%,transparent)] hover:scale-[1.03] active:scale-[0.98]"
                         : "bg-white/15 text-white/85 border border-white/20"
