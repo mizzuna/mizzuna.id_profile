@@ -106,15 +106,14 @@ pnpm exec next build
 echo -e "${GREEN}✓ Build production selesai.${NC}"
 
 # 5. RESTART / START VIA PM2
-echo -e "\n${YELLOW}[5/5] Memulai / me-reload aplikasi via PM2...${NC}"
+echo -e "\n${YELLOW}[5/5] Memulai / me-reload aplikasi via PM2 di port ${APP_PORT}...${NC}"
 if pm2 describe "$PM2_APP_NAME" >/dev/null 2>&1; then
-    PORT="$APP_PORT" NODE_ENV=production pm2 restart "$PM2_APP_NAME" --update-env
-else
-    PORT="$APP_PORT" NODE_ENV=production pm2 start pnpm \
-        --name "$PM2_APP_NAME" \
-        --cwd "$PROJECT_DIR" \
-        -- exec next start -p "$APP_PORT" -H 127.0.0.1
+    pm2 delete "$PM2_APP_NAME" >/dev/null 2>&1 || true
 fi
+PORT="$APP_PORT" NODE_ENV=production pm2 start pnpm \
+    --name "$PM2_APP_NAME" \
+    --cwd "$PROJECT_DIR" \
+    -- exec next start -p "$APP_PORT" -H 127.0.0.1
 
 pm2 save
 pm2 status "$PM2_APP_NAME"
