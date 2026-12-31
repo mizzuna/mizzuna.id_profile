@@ -1,0 +1,67 @@
+/* ==========================================================================
+   SweetAlert2 & React-Toastify Alerts / Notification Styling
+   ========================================================================== */
+
+/* SweetAlert2 Highest Layer & Glassmorphism Backdrop */
+.swal2-container {
+  z-index: 99999 !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+/* SweetAlert2 Modal Popup Defaults */
+.swal2-popup {
+  border-radius: 1.5rem !important;
+  font-family: inherit !important;
+}
+
+/* ==========================================================================
+   React-Toastify - Match App Theme Colors for Light & Dark Mode
+   ========================================================================== */
+.Toastify__toast-container {
+  z-index: 999999 !important;
+}
+
+:root .Toastify__toast {
+  background-color: var(--card) !important;
+  color: var(--card-foreground) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 0.75rem !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+  font-family: inherit !important;
+}
+
+:root .Toastify__toast-body {
+  color: var(--foreground) !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+}
+
+:root .Toastify__close-button {
+  color: var(--muted-foreground) !important;
+  opacity: 0.6;
+}
+
+:root .Toastify__close-button:hover {
+  opacity: 1;
+}
+
+:root .Toastify__progress-bar--success {
+  background: #10b981 !important;
+}
+
+:root .Toastify__progress-bar--error {
+  background: #ef4444 !important;
+}
+
+:root .Toastify__progress-bar--info {
+  background: #3b82f6 !important;
+}
+
+:root .Toastify__progress-bar--warning {
+  background: #f59e0b !important;
+}
+
+.dark .Toastify__toast {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+}

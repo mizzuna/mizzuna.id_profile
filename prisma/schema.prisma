@@ -1,0 +1,82 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  USER
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  avatarUrl    String?
+  passwordHash String
+  role         Role     @default(ADMIN)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("users")
+}
+
+model WebsiteProfile {
+  id           String        @id @default("default")
+  displayName  String        @default("Mizzuna")
+  username     String        @default("@mizzuna.id")
+  bio          String        @default("Solusi internet dan layanan digital.")
+  logoSubtitle String        @default("DIGITAL & NETWORK SOLUTIONS")
+  sectionTitle String        @default("Tautan Resmi")
+  avatarUrl    String        @default("/images/logo-icon.png")
+  theme        String        @default("light")
+  socialLinks  Json?
+  links        ProfileLink[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@map("website_profiles")
+}
+
+model ProfileLink {
+  id        String         @id @default(cuid())
+  profileId String
+  profile   WebsiteProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  title     String
+  url       String
+  icon      String?
+  isActive  Boolean        @default(true)
+  order     Int            @default(0)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  @@index([profileId, order])
+  @@map("profile_links")
+}
+
+model RobloxGame {
+  id            String   @id @default(cuid())
+  title         String
+  gameUrl       String
+  placeId       String?
+  universeId    String?
+  developerName String
+  discordUrl    String?
+  imageUrl      String
+  iconUrl       String?
+  playingCount  Int      @default(0)
+  visitsCount   Int      @default(0)
+  isActive      Boolean  @default(true)
+  order         Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([order])
+  @@map("roblox_games")
+}

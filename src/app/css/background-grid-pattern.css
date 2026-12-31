@@ -1,0 +1,46 @@
+/* ==========================================================================
+   Background Grid Pattern & Ambient Glow Animations
+   ========================================================================== */
+
+/* Grid Pattern Overlay */
+.tmc-grid-light {
+  background-image: linear-gradient(to right, rgb(203 213 225 / 0.25) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgb(203 213 225 / 0.25) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.dark .tmc-grid-dark {
+  background-image: linear-gradient(to right, rgb(51 65 85 / 0.3) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgb(51 65 85 / 0.3) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Keyframe Animations */
+@keyframes tmc-hero-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes tmc-pulse-slow {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+@keyframes tmc-float-slow {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  33% { transform: translateY(-20px) translateX(10px); }
+  66% { transform: translateY(-10px) translateX(-15px); }
+}
+
+/* Animation Utility Classes */
+.tmc-hero-float {
+  animation: tmc-hero-float 4s ease-in-out infinite;
+}
+
+.tmc-pulse-slow {
+  animation: tmc-pulse-slow 6s ease-in-out infinite;
+}
+
+.tmc-float-slow {
+  animation: tmc-float-slow 10s ease-in-out infinite;
+}
