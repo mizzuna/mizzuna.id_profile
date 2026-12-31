@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import {
   Gamepad2,
@@ -71,6 +72,20 @@ export function RobloxGamesManager({ initialGames }: RobloxGamesManagerProps) {
   const [showForm, setShowForm] = useState(false);
   const [fetchingMeta, setFetchingMeta] = useState(false);
   const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    if (!showForm) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setShowForm(false);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [showForm]);
 
   const openCreateForm = () => {
     setForm(EMPTY_FORM);
@@ -283,32 +298,39 @@ export function RobloxGamesManager({ initialGames }: RobloxGamesManagerProps) {
         }
       />
 
-      {/* Create / Edit Form Card */}
-      {showForm && (
-        <form
-          onSubmit={handleSave}
-          className="rounded-2xl border border-border bg-card overflow-hidden shadow-sm"
-        >
-          <div className="flex items-center justify-between p-5 border-b border-border/70">
-            <div>
-              <h3 className="text-base font-bold">
-                {form.id ? "Edit Game Roblox" : "Tambah Game Roblox Baru"}
-              </h3>
-              <p className="text-xs text-muted-foreground mt-0.5">
-                Tempel link Roblox lalu klik <strong>Ambil Otomatis</strong> untuk menarik judul, developer &amp; gambar.
-              </p>
-            </div>
-            <button
-              type="button"
+      {/* Create / Edit Form Modal */}
+      {showForm &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6">
+            <div
+              className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm animate-in fade-in duration-150"
               onClick={() => setShowForm(false)}
-              className="p-2 rounded-xl text-muted-foreground hover:bg-accent hover:text-foreground cursor-pointer"
-              aria-label="Tutup form"
+            />
+            <form
+              onSubmit={handleSave}
+              className="relative z-10 w-full max-w-4xl max-h-[90vh] flex flex-col rounded-2xl border border-border bg-card overflow-hidden shadow-2xl animate-in fade-in zoom-in-95 duration-150"
             >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
+              <div className="flex items-center justify-between p-5 border-b border-border/70 shrink-0">
+                <div>
+                  <h3 className="text-base font-bold">
+                    {form.id ? "Edit Game Roblox" : "Tambah Game Roblox Baru"}
+                  </h3>
+                  <p className="text-xs text-muted-foreground mt-0.5">
+                    Tempel link Roblox lalu klik <strong>Ambil Otomatis</strong> untuk menarik judul, developer &amp; gambar.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowForm(false)}
+                  className="p-2 rounded-xl text-muted-foreground hover:bg-accent hover:text-foreground cursor-pointer"
+                  aria-label="Tutup modal"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
 
-          <div className="p-5 sm:p-6 grid gap-6 lg:grid-cols-12 items-center">
+              <div className="flex-1 overflow-y-auto p-5 sm:p-6 grid gap-6 lg:grid-cols-12 items-center">
             {/* Form Fields */}
             <div className="lg:col-span-8 space-y-5">
               <div className="flex flex-col sm:flex-row gap-3">
@@ -428,7 +450,7 @@ export function RobloxGamesManager({ initialGames }: RobloxGamesManagerProps) {
             </div>
           </div>
 
-          <div className="flex justify-end gap-2 px-5 sm:px-6 py-4 border-t border-border/70 bg-muted/20">
+          <div className="flex justify-end gap-2 px-5 sm:px-6 py-4 border-t border-border/70 bg-muted/20 shrink-0">
             <button
               type="button"
               onClick={() => setShowForm(false)}
@@ -450,7 +472,9 @@ export function RobloxGamesManager({ initialGames }: RobloxGamesManagerProps) {
             </button>
           </div>
         </form>
-      )}
+      </div>,
+      document.body,
+    )}
 
       {/* List of Games */}
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
