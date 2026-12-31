@@ -2,6 +2,30 @@
 
 Website profil, showcase game Roblox, halaman tautan publik (`/link`), dan portal admin berbasis **Next.js full-stack** (App Router + API Route Handlers + PostgreSQL/Prisma 7).
 
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat&logo=next.js)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react&logoColor=black)](https://react.dev/)
+[![pnpm](https://img.shields.io/badge/pnpm-12.6-F69220?style=flat&logo=pnpm)](https://pnpm.io/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat&logo=typescript)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Prisma](https://img.shields.io/badge/Prisma-7.10-2D3748?style=flat&logo=prisma)](https://www.prisma.io/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791?style=flat&logo=postgresql)](https://www.postgresql.org/)
+[![GitHub](https://img.shields.io/badge/Repo-mizzuna.id__profile-181717?style=flat&logo=github)](https://github.com/mizzuna/mizzuna.id_profile)
+
+## Daftar Halaman & Endpoint
+
+| Route | Akses | Keterangan |
+| --- | --- | --- |
+| `/` | Publik | Beranda showcase game Roblox (3D Cover-Flow) |
+| `/link` | Publik | Halaman profil tautan standalone (tanpa header/footer) |
+| `/news` | Publik | Coming Soon |
+| `/profile` | Publik | Coming Soon |
+| `/portal/login` | Publik | Halaman login portal admin |
+| `/portal/dashboard` | Login | Dashboard portal admin |
+| `/portal/roblox-games` | Login | Kelola kartu & urutan game Roblox |
+| `/portal/settings/website` | Login | Kelola profil `/link`, subtitle logo, sosial media & tombol link |
+| `/portal/settings/profile` | Login | Ubah nama, email, foto profil & password |
+| `/api/health` | Publik | Health check service |
+
 ## Fitur Utama
 
 ### Halaman Publik
